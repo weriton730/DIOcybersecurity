@@ -144,8 +144,11 @@ Código: **Medusa**
 ## Documentações Oficiais
 
 Kali Linux – Site Oficial
+
 DVWA – Damn Vulnerable Web Application
+
 Medusa – Documentação
+
 Nmap – Manual Oficial
 
 ## Materiais Complementares sobre GitHub
