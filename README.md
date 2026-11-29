@@ -1,4 +1,4 @@
-# DIOcybersecurity
+[1 Kali Linux  Teste de conectividade.txt](https://github.com/user-attachments/files/35562009/1.Kali.Linux.Teste.de.conectividade.txt)# DIOcybersecurity
 # DIO | Módulo 4 — Segurança de login no Kali Linux
 
 Aprenda a verificar a conexão com uma máquina de laboratório, identificar serviços e reconhecer tentativas de login aceitas e recusadas em FTP, DVWA e SMB.
@@ -41,6 +41,11 @@ Quando o programa pedir, digite o usuário e a senha da conta de teste fornecida
 
 Digite `quit` para fechar a sessão.
 
+Código: 1 Kali Linux  Conectividade e verificação de serviços
+[Uploading 1 Kali Linux  [2 Kali Linux  Identificação de serviços com Nmap.txt](https://github.com/user-attachments/files/35562011/2.Kali.Linux.Identificacao.de.servicos.com.Nmap.txt)[3 Kali Linux  Conexão ao serviço FTP.txt](https://github.com/user-attachments/files/35562012/3.Kali.Linux.Conexao.ao.servico.FTP.txt)
+Teste de conectividade.txt…]()
+
+
 ## 4. Testar o login web no DVWA
 
 1. No navegador do Kali, abra a página do DVWA indicada no seu laboratório.
@@ -48,6 +53,9 @@ Digite `quit` para fechar a sessão.
 3. Repita com a senha correta. Verifique se você entrou na área autenticada e compare com o resultado anterior.
 
 Se houver logs de autenticação, confira os dois horários. O código HTTP `200` pode aparecer mesmo quando o login é recusado.
+
+Código: 
+
 
 ## 5. Conferir os compartilhamentos SMB
 
@@ -59,6 +67,9 @@ smbclient -L //192.168.56.102 -U USUARIO_DE_TESTE
 
 Digite a senha quando solicitada. Anote os nomes dos compartilhamentos listados e compare com os que a conta deveria visualizar.
 
+Código: 
+
+
 ## O que a aula demonstra
 
 O **Medusa** é apresentado no treinamento para ilustrar tentativas automatizadas de autenticação. Na **força bruta**, várias senhas são tentadas. No **password spraying**, uma ou poucas senhas são tentadas em várias contas.
@@ -69,9 +80,8 @@ O **Medusa** é apresentado no treinamento para ilustrar tentativas automatizada
 | Web | Limitar a frequência de tentativas e monitorar falhas repetidas. |
 | SMB | Restringir o acesso à rede necessária e revisar permissões de compartilhamento. |
 
-## O que entregar
+Código: 
 
-Para cada teste, registre **data e horário, serviço, resultado e evidência**. Inclua a saída do terminal ou uma captura com a senha ocultada. Os resultados descritos neste guia são exemplos de interpretação. As evidências práticas ainda precisam ser registradas.
 
 ## Referências
 
@@ -79,3 +89,21 @@ Para cada teste, registre **data e horário, serviço, resultado e evidência**.
 - [Manual do Nmap](https://nmap.org/book/)
 - [OWASP — Autenticação](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 - [MITRE ATT&CK — Password Spraying](https://attack.mitre.org/techniques/T1110/003/)
+
+## Recursos Úteis
+
+Slide: Criando um Ataque Brute Force de senhas com Medusa e Kali Linux
+
+## Documentações Oficiais
+
+Kali Linux – Site Oficial
+DVWA – Damn Vulnerable Web Application
+Medusa – Documentação
+Nmap – Manual Oficial
+
+## Materiais Complementares sobre GitHub
+
+GitHub Quick Start – Repositório com links para aulas de Git e GitHub
+GitBook: Formação GitHub Certification – Material textual sobre GitHub
+Documentação do GitHub – Guia completo para uso do GitHub
+GitHub Markdown – Guia de sintaxe de Markdown
