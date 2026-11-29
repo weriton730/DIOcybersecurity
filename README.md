@@ -28,15 +28,15 @@ Nesta etapa do projeto do Módulo 4 da DIO, analisei cinco portas TCP no context
 
 **Porta TCP	Serviço associado	Função**
 
-|21 | 	FTP	 | Recebe comandos para transferência de arquivos. O FTP tradicional transmite credenciais e dados sem criptografia.|
+21 --FTP	-- Recebe comandos para transferência de arquivos. O FTP tradicional transmite credenciais e dados sem criptografia.
 
-|22 | 	SSH	 | Permite acesso remoto ao terminal por uma conexão criptografada. Também pode ser usado para transferir arquivos via SFTP.|
+22 -- 	SSH	 -- Permite acesso remoto ao terminal por uma conexão criptografada. Também pode ser usado para transferir arquivos via SFTP.
 
-|80 |	HTTP |	Disponibiliza páginas e aplicações web. O HTTP simples transmite dados sem criptografia.|
+80 --	HTTP --	Disponibiliza páginas e aplicações web. O HTTP simples transmite dados sem criptografia.
 
-|139 | 	NetBIOS Session Service | 	Permite o compartilhamento de arquivos e impressoras via SMB sobre NetBIOS, comum em ambientes legados.|
+139 --	NetBIOS Session Service --	Permite o compartilhamento de arquivos e impressoras via SMB sobre NetBIOS, comum em ambientes legados.
 
-|445 |	SMB direto sobre TCP |	Permite o compartilhamento de arquivos e impressoras em redes Windows e em servidores Linux com Samba.|
+445 --	SMB direto sobre TCP --	Permite o compartilhamento de arquivos e impressoras em redes Windows e em servidores Linux com Samba.
 
 
 **Ver quais serviços estão disponíveis**
