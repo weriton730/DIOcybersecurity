@@ -154,6 +154,9 @@ Nmap – Manual Oficial
 ## Materiais Complementares sobre GitHub
 
 GitHub Quick Start – Repositório com links para aulas de Git e GitHub
+
 GitBook: Formação GitHub Certification – Material textual sobre GitHub
+
 Documentação do GitHub – Guia completo para uso do GitHub
+
 GitHub Markdown – Guia de sintaxe de Markdown
