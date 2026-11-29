@@ -1,4 +1,4 @@
-# DIOcybersecurity
+[1 Kali Linux  Teste de conectividade.txt](https://github.com/user-attachments/files/35562103/1.Kali.Linux.Teste.de.conectividade.txt)# DIOcybersecurity
 # DIO | Módulo 4 — Segurança de login no Kali Linux
 
 Aprenda a verificar a conexão com uma máquina de laboratório, identificar serviços e reconhecer tentativas de login aceitas e recusadas em FTP, DVWA e SMB.
@@ -43,8 +43,8 @@ Digite `quit` para fechar a sessão.
 
 Código: 1 Kali Linux  Conectividade e verificação de serviços
 
-[1 Kali Linux  Teste de conectividade.txt](https://github.com/user-attachments/files/35562072/1.Kali.Linux.Teste.de.conectividade.txt)
-ping -c 3 192.168.56.102
+[Uploadping -c 3 192.168.56.102ing 1 Kali Linux  Teste de conectividade.txt…]()
+
 
 [Uploading 2 Kali Linux  Identinmap -sV -p 21,22,80,445,139 192.168.56.192ficação de serviços com Nmap.txt…]()
 
