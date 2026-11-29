@@ -158,25 +158,25 @@ O **Medusa** é apresentado no treinamento para ilustrar tentativas automatizada
   
 - Criptografar o tráfego. Usar SFTP para transferência de arquivos no lugar do FTP tradicional (21/TCP) e HTTPS (443/TCP) para páginas de login e aplicações que tratam dados sensíveis. 
   
-No projeto, os registros fictícios podem ser usados para validar três alertas: falhas na mesma conta, falhas em várias contas a partir de uma origem e sucesso após uma sequência de falhas.
 
-**Uso de senhas fortes8*
+**Uso de senhas fortes**
+
 Use senha de  10 a 14 caracteres, prefira 14. Use um gerenciador de senhas para gerar uma combinação aleatória de letras maiúsculas, minúsculas, números e símbolos. Crie uma senha diferente para cada conta e ative a autenticação multifator (MFA) sempre que disponível.
 
-** Como criar uma senha a partir de uma frase** 
+**Como criar uma senha a partir de uma frase** 
 
 1. Escolha uma frase pessoal que seja fácil de lembrar e difícil de adivinhar. Neste exemplo, a frase é **“Viveu sete anos que mais dois jogadores livres do exa de novembro”**.
 2. Pegue a primeira letra de cada palavra e transforme sete em 7 e dois em 2. O resultado é **v7aqm2jldedn**.
 3. Alterne algumas letras entre maiúsculas e minúsculas e insira símbolos. Um resultado possível é V7a!Qm2jLdE#dN, com 14 caracteres.
    
-** Quatro exemplos de formato** 
+**Quatro exemplos de formato** 
 Comprimento	        |        Exemplo
 10 caracteres	      |        v7!Qm2#Lx9
 12 caracteres	      |        R8@kN4!zT2%q
 13 caracteres	      |        p6$Wj3&Yf8!Qa
 14 caracteres	      |        V7a!Qm2jLdE#dN
 
-** Comentário sobre os testes:**
+**Comentário sobre os testes:**
 
 Senhas longas, aleatórias e exclusivas, com letras maiúsculas, minúsculas, números e símbolos, são mais difíceis de adivinhar. Esse perfil reduz a chance de acerto em tentativas por força bruta ou por dicionário e reforça a segurança da autenticação.
 
