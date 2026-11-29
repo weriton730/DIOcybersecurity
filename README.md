@@ -139,7 +139,15 @@ O **Medusa** é apresentado no treinamento para ilustrar tentativas automatizada
 - [Manual do Nmap](https://nmap.org/book/)
 - [OWASP — Autenticação](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 - [MITRE ATT&CK — Password Spraying](https://attack.mitre.org/techniques/T1110/003/)
+
+**GitHub**
 - https://github.com/cassiano-dio - GitHub do Instrutor
+
+**ISOs**
+- https://archive.org/download/Windows7_x86-x64_ptBR_Pack_MSDN/ - Windows 7
+- https://archive.org/download/WinXPProSP3PortugueseBrazilian/  - Windows XP
+- https://www.microsoft.com/pt-br/software-download/windows10ISO - Windows 10
+- https://www.kali.org/get-kali/#kali-platforms - Kali Linux
 
 ## Documentações Oficiais
 
