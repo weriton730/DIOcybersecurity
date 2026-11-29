@@ -149,6 +149,12 @@ O **Medusa** é apresentado no treinamento para ilustrar tentativas automatizada
 - https://www.microsoft.com/pt-br/software-download/windows10ISO - Windows 10
 - https://www.kali.org/get-kali/#kali-platforms - Kali Linux
 
+**Arquivo com N.txt para teste de quebra de senha**
+
+[Password txt.zip](https://github.com/user-attachments/files/35563255/Password.txt.zip)
+
+
+
 ## Documentações Oficiais
 
 Kali Linux – Site Oficial
