@@ -1,35 +1,47 @@
-# DIOcybersecurity
-# DIO | Módulo 4 — Segurança de login no Kali Linux
+# DIO cybersecurity
+# DIO  Módulo 4 — Segurança de login no Kali Linux
 
 Aprenda a verificar a conexão com uma máquina de laboratório, identificar serviços e reconhecer tentativas de login aceitas e recusadas em FTP, DVWA e SMB.
 
 ## Antes de começar
 
 1. No VirtualBox, ligue o **Kali Linux** e o **Metasploitable 2**. Conecte as duas máquinas virtuais à mesma rede **Somente hospedeiro (Host-only)**. Mantenha o Metasploitable 2 apenas nessa rede.
-2. Na tela do **Metasploitable 2**, abra o terminal e digite `ip addr`. Procure o endereço IPv4 da interface de rede. Ignore `127.0.0.1`.
+2. Na tela do **Metasploitable 2**, abra o terminal e digite `ip addr`. Procure o endereço IPv4 da interface de rede. 
 3. Abra o terminal do **Kali Linux**. Os exemplos usam `192.168.56.102`. Troque esse endereço pelo IP que você encontrou. Se o DVWA estiver em outra VM, abra o endereço dessa VM no navegador.
 
 ## 1. Testar a conexão
 
-```bash
 ping -c 3 192.168.56.102
-```
 
 O Kali envia três solicitações. Se aparecer `3 received`, recebeu três respostas. Se aparecer `0 received`, confira o IP e se as duas VMs estão ligadas e na mesma rede.
 
-## 2. Ver quais serviços estão disponíveis
 
-```bash
+## 2. Portas e serviços de rede
+
+Nesta etapa do projeto do Módulo 4 da DIO, analisei cinco portas TCP no contexto do laboratório com Kali Linux e Metasploitable 2. O objetivo foi entender para que serve cada porta e quais cuidados de segurança se aplicam aos serviços associados.
+
+**Porta TCP	Serviço associado	Função**
+
+21	FTP	Recebe comandos para transferência de arquivos. O FTP tradicional transmite credenciais e dados sem criptografia.
+
+22	SSH	Permite acesso remoto ao terminal por uma conexão criptografada. Também pode ser usado para transferir arquivos via SFTP.
+
+80	HTTP	Disponibiliza páginas e aplicações web. O HTTP simples transmite dados sem criptografia.
+
+139	NetBIOS Session Service	Permite o compartilhamento de arquivos e impressoras via SMB sobre NetBIOS, comum em ambientes legados.
+
+445	SMB direto sobre TCP	Permite o compartilhamento de arquivos e impressoras em redes Windows e em servidores Linux com Samba.
+
+**Ver quais serviços estão disponíveis**
+
 nmap -sV -p 21,22,80,139,445 192.168.56.102
-```
 
 Procure `open` na saída. Isso indica que há um serviço aceitando conexões naquela porta. A coluna `SERVICE` identifica o serviço, quando possível. Neste laboratório, as portas de interesse são 21 (FTP), 22 (SSH), 80 (web) e 139 ou 445 (SMB).
 
+
 ## 3. Testar o login FTP
 
-```bash
 ftp 192.168.56.102
-```
 
 Quando o programa pedir, digite o usuário e a senha da conta de teste fornecida no laboratório. Compare uma tentativa com senha errada e outra com a senha correta.
 
@@ -84,9 +96,7 @@ Passo 2: [Uploading medusa -h 192.168.56.192 -u user.txt -p  pass.txt -m http\
 
 Troque `USUARIO_DE_TESTE` pelo nome da conta autorizada do laboratório.
 
-```bash
 smbclient -L //192.168.56.102 -U USUARIO_DE_TESTE
-```
 
 Digite a senha quando solicitada. Anote os nomes dos compartilhamentos listados e compare com os que a conta deveria visualizar.
 
@@ -109,8 +119,7 @@ Passo 6: smbclient -L //192.168.56.102 -U msfadmin
 [6  Kali Linux Comando SMBClient.txt](https://github.com/user-attachments/files/35562178/6.Kali.Linux.Comando.SMBClient.txt)
 
 
-
-## O que a aula demonstra
+## Testar força bruta com Medusa
 
 O **Medusa** é apresentado no treinamento para ilustrar tentativas automatizadas de autenticação. Na **força bruta**, várias senhas são tentadas. No **password spraying**, uma ou poucas senhas são tentadas em várias contas.
 
@@ -119,7 +128,6 @@ O **Medusa** é apresentado no treinamento para ilustrar tentativas automatizada
 | FTP | Desativar o FTP legado quando possível e usar SFTP para transferências. |
 | Web | Limitar a frequência de tentativas e monitorar falhas repetidas. |
 | SMB | Restringir o acesso à rede necessária e revisar permissões de compartilhamento. |
-
 
 **Código: Medusa**
 
