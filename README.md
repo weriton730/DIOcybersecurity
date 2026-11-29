@@ -27,7 +27,7 @@ O Kali envia três solicitações. Se aparecer `3 received`, recebeu três respo
 Nesta etapa do projeto do Módulo 4 da DIO, analisei cinco portas TCP no contexto do laboratório com Kali Linux e Metasploitable 2. O objetivo foi entender para que serve cada porta e quais cuidados de segurança se aplicam aos serviços associados.
 
 **Porta TCP	Serviço associado	Função**
-
+|   |   |   |
 |---|---|
 |21 | 	FTP	 | Recebe comandos para transferência de arquivos. O FTP tradicional transmite credenciais e dados sem criptografia.|
 |22 | 	SSH	 | Permite acesso remoto ao terminal por uma conexão criptografada. Também pode ser usado para transferir arquivos via SFTP.|
