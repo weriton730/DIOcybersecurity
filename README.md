@@ -148,15 +148,15 @@ O **Medusa** é apresentado no treinamento para ilustrar tentativas automatizada
 
 ## Recomendações de mitigação
 
-- Fortalecer a autenticação. Ativar a autenticação multifator (MFA) onde houver suporte, substituir credenciais padrão e usar senhas longas e exclusivas para cada serviço. Isso reduz o risco de acesso por adivinhação ou reutilização de senhas vazadas. OWASP Cheat Sheet Series
+- Fortalecer a autenticação. Ativar a autenticação multifator (MFA) onde houver suporte, substituir credenciais padrão e usar senhas longas e exclusivas para cada serviço. Isso reduz o risco de acesso por adivinhação ou reutilização de senhas vazadas. 
   
-- Limitar tentativas de login. Aplicar atrasos progressivos ou bloqueios temporários após falhas repetidas na mesma conta. Monitorar também falhas em várias contas a partir de uma mesma origem, um possível sinal de password spraying. GitHub
+- Limitar tentativas de login. Aplicar atrasos progressivos ou bloqueios temporários após falhas repetidas na mesma conta. Monitorar também falhas em várias contas a partir de uma mesma origem, um possível sinal de password spraying. 
   
-- Monitorar os registros de autenticação. Registrar horário, conta, origem e resultado do login, sem gravar senhas. Gerar alertas para falhas repetidas e para um login bem-sucedido após várias falhas, tratando esses eventos como sinais para investigação. OWASP Cheat Sheet Series
+- Monitorar os registros de autenticação. Registrar horário, conta, origem e resultado do login, sem gravar senhas. Gerar alertas para falhas repetidas e para um login bem-sucedido após várias falhas, tratando esses eventos como sinais para investigação.
   
-- Reduzir a exposição dos serviços. Desativar serviços sem uso, restringir o SSH (22/TCP) a origens autorizadas e limitar o compartilhamento de arquivos (139 e 445/TCP) às redes que precisam dele. Evitar expor SMB à internet. Suporte da Microsoft
+- Reduzir a exposição dos serviços. Desativar serviços sem uso, restringir o SSH (22/TCP) a origens autorizadas e limitar o compartilhamento de arquivos (139 e 445/TCP) às redes que precisam dele. Evitar expor SMB à internet. 
   
-- Criptografar o tráfego. Usar SFTP para transferência de arquivos no lugar do FTP tradicional (21/TCP) e HTTPS (443/TCP) para páginas de login e aplicações que tratam dados sensíveis. OWASP Cheat Sheet Series
+- Criptografar o tráfego. Usar SFTP para transferência de arquivos no lugar do FTP tradicional (21/TCP) e HTTPS (443/TCP) para páginas de login e aplicações que tratam dados sensíveis. 
   
 No projeto, os registros fictícios podem ser usados para validar três alertas: falhas na mesma conta, falhas em várias contas a partir de uma origem e sucesso após uma sequência de falhas.
 
