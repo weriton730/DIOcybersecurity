@@ -170,11 +170,17 @@ Use senha de  10 a 14 caracteres, prefira 14. Use um gerenciador de senhas para 
 3. Alterne algumas letras entre maiúsculas e minúsculas e insira símbolos. Um resultado possível é V7a!Qm2jLdE#dN, com 14 caracteres.
    
 **Quatro exemplos de formato** 
-Comprimento	        |        Exemplo
-10 caracteres	      |        v7!Qm2#Lx9
-12 caracteres	      |        R8@kN4!zT2%q
-13 caracteres	      |        p6$Wj3&Yf8!Qa
+
+|Comprimento	        |        Exemplo|
+
+|10 caracteres	      |        v7!Qm2#Lx9|
+
+|12 caracteres	      |        R8@kN4!zT2%q|
+
+|13 caracteres	      |        p6$Wj3&Yf8!Qa|
+
 14 caracteres	      |        V7a!Qm2jLdE#dN
+
 
 **Comentário sobre os testes:**
 
