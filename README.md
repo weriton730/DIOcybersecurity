@@ -39,7 +39,7 @@ Quando o programa pedir, digite o usuário e a senha da conta de teste fornecida
 | `530` | O login foi recusado neste teste. |
 | `230` | O login foi aceito. |
 
-Digite `quit` para fechar a sessão.
+**Digite `quit` para fechar a sessão.**
 
 Código 1: Kali Linux  Conectividade e verificação de serviços
 
@@ -50,7 +50,7 @@ Passo 2: [Uploading 2 Kali Linux  Identinmap -sV -p 21,22,80,445,139 192.168.56.
 Passo 3: [Uploading 3 Kali Linux  Coftp 192.168.56.192nexão ao serviço FTP.txt…]()
 
 
-Código 2 :  Kali Linux  Conectividade e descobrir senha de acesso
+**Código 2 :  Kali Linux  Conectividade e descobrir senha de acesso**
 
 Passo 1: [Uecho -e "user\nmsfadmin\nadmin\nroot" > users.txt
 echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txtploading 1 Kali Linux  Criação das listas.txt…]()
@@ -68,7 +68,7 @@ Passo 3: [Upftp 192.168.56.192loading 3 Kali Linux  Conexão ao serviço FTP.txt
 
 Se houver logs de autenticação, confira os dois horários. O código HTTP `200` pode aparecer mesmo quando o login é recusado.
 
-Código:  Kali Linux  Ataque de força bruta em formulários de login web
+**Código:  Kali Linux  Ataque de força bruta em formulários de login web**
 
 Passo 1: [Uploaecho -e "user\nmsfadmin\nadmin\nroot" > users.txt
 echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
@@ -90,7 +90,7 @@ smbclient -L //192.168.56.102 -U USUARIO_DE_TESTE
 
 Digite a senha quando solicitada. Anote os nomes dos compartilhamentos listados e compare com os que a conta deveria visualizar.
 
-Código: Kali Linux  Ataque Enumeração SMB e Password Spraying
+**Código: Kali Linux  Ataque Enumeração SMB e Password Spraying**
 
 Passo 1: [Uploading enum4linux -a 192.168.56.102 | tee enum4_output.txt 1 Kali Linux  Conexão ao serviço.txt…]()
 
@@ -121,7 +121,7 @@ O **Medusa** é apresentado no treinamento para ilustrar tentativas automatizada
 | SMB | Restringir o acesso à rede necessária e revisar permissões de compartilhamento. |
 
 
-Código: **Medusa**
+**Código: Medusa**
 
 1- medusa -h 192.168.56.192 -u user.txt -p  pass.txt -m ftp -t 6
 
