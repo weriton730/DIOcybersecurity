@@ -139,7 +139,7 @@ O **Medusa** é apresentado no treinamento para ilustrar tentativas automatizada
 - [Manual do Nmap](https://nmap.org/book/)
 - [OWASP — Autenticação](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 - [MITRE ATT&CK — Password Spraying](https://attack.mitre.org/techniques/T1110/003/)
-
+- https://github.com/cassiano-dio - GitHub do Instrutor
 
 ## Documentações Oficiais
 
