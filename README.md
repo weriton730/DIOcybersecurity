@@ -1,66 +1,81 @@
 # DIOcybersecurity
-# DIO | Segurança de autenticação no Kali Linux
+# DIO | Módulo 4 — Segurança de login no Kali Linux
 
-Projeto documental do Módulo 4 sobre força bruta em FTP e formulários web, enumeração SMB e password spraying. O estudo usa as anotações do treinamento para descrever o laboratório, definir evidências e propor controles.
+Aprenda a verificar a conexão com uma máquina de laboratório, identificar serviços e reconhecer tentativas de login aceitas e recusadas em FTP, DVWA e SMB.
 
-## Ambiente de referência
+## Antes de começar
 
-| Componente | Função |
+1. No VirtualBox, ligue o **Kali Linux** e o **Metasploitable 2**. Conecte as duas máquinas virtuais à mesma rede **Somente hospedeiro (Host-only)**. Mantenha o Metasploitable 2 apenas nessa rede.
+2. Na tela do **Metasploitable 2**, abra o terminal e digite `ip addr`. Procure o endereço IPv4 da interface de rede. Ignore `127.0.0.1`.
+3. Abra o terminal do **Kali Linux**. Os exemplos usam `192.168.56.102`. Troque esse endereço pelo IP que você encontrou. Se o DVWA estiver em outra VM, abra o endereço dessa VM no navegador.
+
+## 1. Testar a conexão
+
+```bash
+ping -c 3 192.168.56.102
+```
+
+O Kali envia três solicitações. Se aparecer `3 received`, recebeu três respostas. Se aparecer `0 received`, confira o IP e se as duas VMs estão ligadas e na mesma rede.
+
+## 2. Ver quais serviços estão disponíveis
+
+```bash
+nmap -sV -p 21,22,80,139,445 192.168.56.102
+```
+
+Procure `open` na saída. Isso indica que há um serviço aceitando conexões naquela porta. A coluna `SERVICE` identifica o serviço, quando possível. Neste laboratório, as portas de interesse são 21 (FTP), 22 (SSH), 80 (web) e 139 ou 445 (SMB).
+
+## 3. Testar o login FTP
+
+```bash
+ftp 192.168.56.102
+```
+
+Quando o programa pedir, digite o usuário e a senha da conta de teste fornecida no laboratório. Compare uma tentativa com senha errada e outra com a senha correta.
+
+| Resposta | O que significa |
 |---|---|
-| Kali Linux | Estação de diagnóstico e validação manual |
-| Metasploitable 2 | VM de laboratório para análise de FTP e SMB |
-| DVWA | Aplicação web de treinamento para comparar respostas de login |
-| VirtualBox | Rede *host-only* compartilhada pelas duas VMs |
+| `220` | O servidor respondeu e está pronto para receber o login. |
+| `530` | O login foi recusado neste teste. |
+| `230` | O login foi aceito. |
 
-No VirtualBox, associe as duas VMs à mesma rede *host-only*. Durante a prática, mantenha a VM vulnerável apenas nessa rede. Na console de cada VM, use `ip -br addr` para registrar seu IP. As anotações usam `192.168.56.102` e `192.168.56.192`. Confirme a associação de cada endereço antes de interpretar os testes.
+Digite `quit` para fechar a sessão.
 
-## 1. Conectividade e inventário
+## 4. Testar o login web no DVWA
 
-```bash
-read -r -p 'IP da VM de laboratório: ' alvo
-ping -c 3 "$alvo"
-nmap -sV -p 21,22,80,139,445 "$alvo"
-```
+1. No navegador do Kali, abra a página do DVWA indicada no seu laboratório.
+2. Faça um login com a conta de teste e uma senha errada. Anote a mensagem e o horário.
+3. Repita com a senha correta. Verifique se você entrou na área autenticada e compare com o resultado anterior.
 
-O ping mede a resposta ICMP. O Nmap verifica as portas TCP associadas a FTP (21), SSH (22), HTTP (80), NetBIOS (139) e SMB (445), e tenta identificar o serviço nas portas abertas. Registre IP, estado e serviço identificado.
+Se houver logs de autenticação, confira os dois horários. O código HTTP `200` pode aparecer mesmo quando o login é recusado.
 
-## 2. FTP
+## 5. Conferir os compartilhamentos SMB
 
-Use `ftp "$alvo"` e faça um login manual com uma conta de teste autorizada. Compare uma tentativa com senha incorreta e uma válida. O código 220 indica que o serviço está pronto, 530 indica falha de autenticação ou sessão ainda não autenticada e 230 indica login aceito. Use `quit` para sair.
-
-A aula aborda como o Medusa automatiza o teste de combinações de credenciais. Na análise defensiva, correlacione falhas repetidas, endereço de origem e eventual login aceito. Em produção, priorize SFTP quando houver necessidade de transferência de arquivos e desative o FTP legado quando possível.
-
-## 3. Formulário web (DVWA)
-
-Abra o formulário no navegador e compare um login manual inválido com um válido, usando uma conta de teste. Registre o horário, a resposta apresentada e o desfecho no log de autenticação. HTTP 200 indica que a requisição foi atendida e pode aparecer nos dois casos.
-
-Uma resposta defensiva combina limitação de tentativas, mensagens genéricas de erro e alertas para falhas repetidas. Registre o resultado de autenticação sem armazenar senhas.
-
-## 4. SMB e password spraying
+Troque `USUARIO_DE_TESTE` pelo nome da conta autorizada do laboratório.
 
 ```bash
-read -r -p 'Conta SMB autorizada: ' conta
-smbclient -L "//$alvo" -U "$conta"
+smbclient -L //192.168.56.102 -U USUARIO_DE_TESTE
 ```
 
-O cliente solicita a senha e lista os compartilhamentos apresentados à conta. Compare a lista com as permissões esperadas. Password spraying testa uma ou poucas senhas em várias contas. Por isso, a análise deve correlacionar falhas entre contas e por intervalo de tempo. Revise permissões, restrinja o acesso SMB à rede necessária e investigue sucessos após sequências de falha.
+Digite a senha quando solicitada. Anote os nomes dos compartilhamentos listados e compare com os que a conta deveria visualizar.
 
-## Evidências
+## O que a aula demonstra
 
-| Cenário | Evidência a coletar | Estado |
-|---|---|---|
-| Conectividade | Endereços das VMs e saída do ping | A registrar |
-| Inventário | Portas, estados e serviços identificados | A registrar |
-| FTP | Respostas e logs de login recusado e aceito | A registrar |
-| Web | Resultado no formulário e evento de autenticação | A registrar |
-| SMB | Compartilhamentos apresentados e logs disponíveis | A registrar |
+O **Medusa** é apresentado no treinamento para ilustrar tentativas automatizadas de autenticação. Na **força bruta**, várias senhas são tentadas. No **password spraying**, uma ou poucas senhas são tentadas em várias contas.
 
-Registre data, horário, serviço, IP e resultado em cada teste. Capturas opcionais podem ser adicionadas em `images/` com senhas e outros dados sensíveis ocultados. Os resultados acima são critérios de verificação. O repositório apresenta o estudo e o roteiro documental.
+| Serviço | Como reduzir o risco |
+|---|---|
+| FTP | Desativar o FTP legado quando possível e usar SFTP para transferências. |
+| Web | Limitar a frequência de tentativas e monitorar falhas repetidas. |
+| SMB | Restringir o acesso à rede necessária e revisar permissões de compartilhamento. |
+
+## O que entregar
+
+Para cada teste, registre **data e horário, serviço, resultado e evidência**. Inclua a saída do terminal ou uma captura com a senha ocultada. Os resultados descritos neste guia são exemplos de interpretação. As evidências práticas ainda precisam ser registradas.
 
 ## Referências
 
 - [Material do desafio DIO](https://hermes.dio.me/files/assets/2dd3d3ad-b7e5-4325-8d1d-ddd8e7205fea.pdf)
-- [Nmap — Manual](https://nmap.org/book/)
-- [MITRE ATT&CK — Password Guessing](https://attack.mitre.org/techniques/T1110/001/)
+- [Manual do Nmap](https://nmap.org/book/)
+- [OWASP — Autenticação](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 - [MITRE ATT&CK — Password Spraying](https://attack.mitre.org/techniques/T1110/003/)
-- [OWASP — Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
