@@ -204,6 +204,8 @@ Senhas longas, aleatórias e exclusivas, com letras maiúsculas, minúsculas, n�
 
 [Password txt.zip](https://github.com/user-attachments/files/35563255/Password.txt.zip)
 
+[Uploading Kali Linux - Criar WordList.txt…]()
+
 
 
 ## Documentações Oficiais
